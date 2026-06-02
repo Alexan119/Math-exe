@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>國中數學闖關</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3da8ff" />
+  <link rel="stylesheet" href="style.css" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <h1>國中數學闖關</h1>
+
+    <div class="status-bar">
+      <div class="xp-box">
+        XP：<span id="xp">0</span>
+      </div>
+
+      <div class="life-box" id="lifeBox">
+        ❤️❤️❤️❤️❤️
+      </div>
+    </div>
+  </header>
+
+  <!-- Progress -->
+  <section class="progress-wrapper">
+    <div id="levelText" class="level-text">
+      關卡 1 / 10
+    </div>
+
+    <div id="dots" class="dots"></div>
+  </section>
+
+  <!-- Main -->
+  <main class="game-card">
+
+    <!-- LEFT -->
+    <section class="question-panel">
+
+      <div id="questionText" class="question-text"></div>
+
+      <!-- Triangle -->
+      <div class="shape-box" id="triangleShape">
+        <svg viewBox="0 0 320 260">
+          <polygon
+            points="40,30 40,220 270,220"
+            fill="#f5fbff"
+            stroke="#222"
+            stroke-width="4"
+          />
+
+          <rect
+            x="40"
+            y="190"
+            width="30"
+            height="30"
+            fill="none"
+            stroke="#222"
+            stroke-width="4"
+          />
+        </svg>
+
+        <div class="shape-value left-value" id="triangleLeft"></div>
+        <div class="shape-value bottom-value" id="triangleBottom"></div>
+        <div class="shape-value hyp-value" id="triangleHyp"></div>
+      </div>
+
+      <!-- Circle -->
+      <div class="shape-box circle-wrap" id="circleShape">
+        <div class="circle"></div>
+        <div class="circle-radius" id="circleRadius"></div>
+      </div>
+
+      <!-- Sector -->
+      <div class="shape-box sector-wrap" id="sectorShape">
+        <svg viewBox="0 0 300 300">
+          <path
+            d="M150 150 L150 40 A110 110 0 0 1 260 150 Z"
+            fill="#dff2ff"
+            stroke="#222"
+            stroke-width="4"
+          />
+        </svg>
+
+        <div class="sector-radius" id="sectorRadius"></div>
+        <div class="sector-angle" id="sectorAngle"></div>
+      </div>
+
+      <!-- Function Graph -->
+      <div class="shape-box graph-wrap" id="graphShape">
+        <svg viewBox="0 0 320 260">
+          <!-- X-axis -->
+          <line x1="30" y1="220" x2="290" y2="220"
+            stroke="#222" stroke-width="3"/>
+
+          <!-- Y-axis -->
+          <line x1="60" y1="240" x2="60" y2="20"
+            stroke="#222" stroke-width="3"/>
+
+          <!-- Function -->
+          <line
+            x1="60"
+            y1="190"
+            x2="240"
+            y2="60"
+            stroke="#3da8ff"
+            stroke-width="5"
+          />
+        </svg>
+      </div>
+
+    </section>
+
+    <!-- RIGHT -->
+    <section class="answer-panel">
+
+      <div id="inputArea"></div>
+
+      <div id="feedback" class="feedback"></div>
+
+      <button class="check-btn" onclick="checkAnswers()">
+        檢查答案
+      </button>
+
+    </section>
+
+  </main>
+
+  <!-- Finish -->
+  <section id="finishScreen" class="finish-screen hidden">
+    <h1>🏆</h1>
+    <h2>全部完成！</h2>
+    <p>你成功完成所有國中數學挑戰！</p>
+  </section>
+
+  <!-- JS -->
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
